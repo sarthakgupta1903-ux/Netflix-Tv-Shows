@@ -8,7 +8,7 @@ K-Means identified **66 shows** with an average of **3.5 listed countries per ti
 
 ## Dataset
 
-The source file, `Netflix titles.csv`, contains 7,787 titles across 12 columns. The analysis focuses on TV shows because their duration is recorded in seasons, while movie duration is measured in minutes.
+The source file, `netflix_titles.csv`, contains 7,787 titles across 12 columns. The analysis focuses on TV shows because their duration is recorded in seasons, while movie duration is measured in minutes.
 
 | Selection | Titles |
 |---|---:|
@@ -70,18 +70,27 @@ To evaluate audience interest, compare the curated collection with an existing c
 
 ## Reproduction notes
 
+From the repository root, run the following commands in a fresh Python environment.
+
+```bash
+python -m pip install -r requirements.txt
+python -m jupyter lab
+```
+
+Open [Netflix_TV_Shows.ipynb](Netflix_TV_Shows.ipynb) and run all cells alongside [netflix_titles.csv](netflix_titles.csv). The notebook maps maturity ratings, standardizes five features and runs K-Means with 10 initializations and a random seed of 42. The 277 missing country entries are flagged separately and filled with the observed median of one country for clustering. The flag is excluded from the model.
+
 The raw catalogue counts can be checked with pandas. Place the CSV in the working directory and run the following code.
 
 ```python
 import pandas as pd
 
-titles = pd.read_csv("Netflix titles.csv")
+titles = pd.read_csv("netflix_titles.csv")
 shows = titles.loc[titles["type"].eq("TV Show")]
 print(len(titles), len(shows), shows["rating"].notna().sum())
 # 7787 2410 2408
 ```
 
-The clustering figures above come from the Construct Day analysis. Exact replication requires the original maturity mapping, missing-country handling and K-Means initialization settings. The snippet checks the input counts only.
+The snippet checks input counts. For the clustering comparison, inspect the notebook’s final cross-tabulation and the sensitivity test without country count.
 
 ---
 
